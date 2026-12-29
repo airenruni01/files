@@ -1,4 +1,4 @@
-# ITProxy 1.5.0 第三方组件
+# ITProxy 1.6.0 第三方组件与字体
 
 ## 网络组件
 
@@ -15,3 +15,14 @@ mihomo 在 Android 上按设备架构选择独立可执行文件。上游归档�
 ## 二维码识别
 
 客户端使用 [ZXing Core 3.6.0](https://github.com/zxing/zxing/tree/zxing-3.6.0/core) 在本机识别二维码。依赖坐标为 `com.google.zxing:core:3.6.0`。随附 [Apache License 2.0 原文](licenses/ZXing.LICENSE) 和 [上游第三方声明](licenses/ZXing.NOTICE)。
+
+## 界面字体
+
+从 1.6.0 Precision Console 起，客户端内置以下两款开放字体用于界面排版。字体文件原样打包，未修改字形；许可证全文随附在 `licenses/`。
+
+| 字体 | 版本/来源 | 用途 | 许可证 |
+| --- | --- | --- | --- |
+| Inter | [4.1](https://github.com/rsms/inter/releases/tag/v4.1)（Regular / Medium / SemiBold / Bold TTF） | 标题、正文、按钮与表单 | [SIL Open Font License 1.1](licenses/Inter.OFL.txt) |
+| JetBrains Mono | [2.304](https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304)（Regular / Medium / SemiBold TTF） | 技术标签、协议、计时、IP、流量数值与诊断日志 | [SIL Open Font License 1.1](licenses/JetBrainsMono.OFL.txt) |
+
+其余 AndroidX / Kotlin 依赖按其各自许可证随 APK 分发，详见源码仓库的 Gradle 依赖清单及 APK 内 META-INF 许可文件。
