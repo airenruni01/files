@@ -24,7 +24,7 @@ ITProxy 用于管理授权网络连接。你可以导入服务方提供的订阅
 - 备份恢复：导出/恢复/错误密码结果显示顶部内联状态条并同时弹出 Toast（含英文），长页面底部也能看到结果。
 - 验证：528 项单元测试全部通过（core 278、engine 69、design 8、app 173），四个模块 Lint 0 error / 0 warning；`release.ps1 -Version 1.6.1 -SkipPublish` 通过版本、签名、包名、SDK 29–37、ABI、对齐、原生库摘要与可复现构建校验。最终候选覆盖安装后设备 `versionCode 61` / `1.6.1`，拉取 `base.apk` 哈希与通用包一致。
 - 动态验证：应用锁开启/退后台锁定/验证解锁/关闭；普通与加密备份导出、恢复与错误密码；本地文本与相册二维码导入并预览、无相机提示；页面英文巡检（仅剩节点名/订阅名等内容）；桌面组件在 Lawnchair 实点连接/断开、切换节点与英文文案。应用内更新全链路先用同源同签名 1.5.9 测试包实测 1.6.0：设备升级后官方 1.6.0 通用包哈希一致且数据保留；**发布后**再用 1.6.0 官方包实测检查到 1.6.1 → 直连下载 → 校验 → 系统安装器 → 设备升级为 1.6.1，拉取 `base.apk` 哈希与发布的通用包完全一致，数据与英文设置保留，升级通知为英文 `Updated to 1.6.1 / Tap to reopen ITProxy`。
-- 已知限制：雷电 ROM 的 SystemUI 将所有第三方 QS 磁贴显示为“不可用”（用另一款已安装 VPN 的磁贴复现），故 QS 磁贴仅验证注册/展示/代码路径，点击联动未能在该 ROM 端到端验证；无 ARM64 真机/原生 ARM64 模拟器，ARM64 包仅通过静态校验。
+- 后续补充验证（1.6.1 发布资产未变）：在 Android 官方模拟器（AOSP Android 14 x86_64，标准 SystemUI）上完成 QS 磁贴端到端复测——显示 `ITProxy, 已连接`，点击断开为 `未连接`（tun0 与前台服务释放），从桌面上下文再次点击直接重连（不拉起 Activity，tun0/前台服务恢复）；切换应用内 English 后副标题同步 `Connected` / `Disconnected`，后台冷绑定后仍可直接连接，logcat 无崩溃；标准 Android 14 通知栏英文 `Connected · Smart` / `AOSP SOCKS` 同步验证。ARM64：无真机；Android Emulator 37.3.10 在 x86_64 宿主拒绝 arm64-v8a AVD（`FATAL: System image must match the host architecture`），原生 ARM64 动态冒烟仍受阻，ARM64 包仅通过静态校验。
 
 | 文件 | 大小 | SHA-256 |
 | --- | ---: | --- |
